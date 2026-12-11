@@ -1,82 +1,27 @@
-const services = [
-  {category:"TikTok",name:"TikTok Follows",detail:"Budget-friendly TikTok follows",tag:"CHEAPEST"},
-  {category:"TikTok",name:"TikTok Followers — No Drop",detail:"No-drop followers with refill option",tag:"NO DROP"},
-  {category:"TikTok",name:"TikTok Monetizable Followers",detail:"Monetizable follower option after update",tag:"MONETIZE"},
-  {category:"TikTok",name:"TikTok Views — 100% Non Drop",detail:"100% non-drop views · Last 3 years zero issue",tag:"NON DROP"},
-  {category:"TikTok",name:"TikTok Followers — Server 2",detail:"Alternative low-cost follower server",tag:"CHEAP"},
-  {category:"TikTok",name:"TikTok Monetize Views",detail:"Views service for monetization goals",tag:"VIEWS"},
-  {category:"TikTok",name:"TikTok Monetization Package",detail:"Views-only monetization package",tag:"VIEWS ONLY"},
-  {category:"TikTok",name:"TikTok Likes — Cheap & Fast",detail:"Affordable likes with fast processing",tag:"FAST"},
-  {category:"Instagram",name:"Instagram Followers",detail:"Non-drop followers with refill option",tag:"REFILL"},
-  {category:"Instagram",name:"Instagram Likes",detail:"Likes for Instagram posts",tag:"POPULAR"},
-  {category:"Instagram",name:"Instagram Views / Reels Views",detail:"Views for posts and Reels",tag:"REELS"},
-  {category:"Instagram",name:"Instagram Comments",detail:"Comments for Instagram posts",tag:"ENGAGEMENT"},
-  {category:"Facebook",name:"Facebook Followers",detail:"Follower services for Facebook profiles",tag:"GROWTH"},
-  {category:"Facebook",name:"Facebook Page Likes / Followers",detail:"Page likes and follower options",tag:"PAGES"},
-  {category:"Facebook",name:"Facebook Post Likes / Reactions",detail:"Post likes and reaction options",tag:"REACTIONS"},
-  {category:"Facebook",name:"Facebook Video Views",detail:"Views for Facebook videos",tag:"VIEWS"},
-  {category:"YouTube",name:"YouTube Subscribers",detail:"Subscriber service for YouTube channels",tag:"CHANNEL"},
-  {category:"YouTube",name:"YouTube Views — Monetize / Non Drop",detail:"Ask for current monetization and non-drop options",tag:"VIEWS"},
-  {category:"YouTube",name:"YouTube Likes",detail:"Likes for YouTube videos",tag:"ENGAGEMENT"},
-  {category:"YouTube",name:"YouTube Watch Time",detail:"Watch-time service options",tag:"WATCH TIME"},
-  {category:"Twitter / X",name:"Twitter / X Followers",detail:"Followers for your X profile",tag:"FOLLOWERS"},
-  {category:"Twitter / X",name:"Twitter / X Likes",detail:"Likes for posts on X",tag:"LIKES"},
-  {category:"Twitter / X",name:"Twitter / X Retweets / Views",detail:"Retweets and post views",tag:"REPOSTS"},
-  {category:"Telegram",name:"Telegram Members",detail:"Members for Telegram groups and channels",tag:"MEMBERS"},
-  {category:"Telegram",name:"Telegram Post Views",detail:"Views for Telegram posts",tag:"VIEWS"},
-  {category:"Telegram",name:"Telegram Reactions",detail:"Reactions for Telegram posts",tag:"REACTIONS"}
-];
-const platformInfo = {
-  "TikTok":{icon:"♪",className:"tiktok",desc:"Followers, views, likes & monetization services",glow:"#ff4b91"},
-  "Instagram":{icon:"◎",className:"instagram",desc:"Followers, likes, Reels views & comments",glow:"#ec4899"},
-  "Facebook":{icon:"f",className:"facebook",desc:"Page growth, post reactions & video views",glow:"#2785ff"},
-  "YouTube":{icon:"▶",className:"youtube",desc:"Subscribers, views, likes & watch time",glow:"#ff253f"},
-  "Twitter / X":{icon:"𝕏",className:"twitter",desc:"Followers, likes, retweets & views",glow:"#9da0b2"},
-  "Telegram":{icon:"➤",className:"telegram",desc:"Members, post views & reactions",glow:"#27a9e8"}
-};
+const categories={"TikTok":["TikTok Follows [Cheapest]","TikTok Followers [No Drop] | Refill","TikTok Monetizable Followers [Non Drop After Update]","TikTok Views 100% Non Drop [Last 3 Years Zero Issue]","TikTok Followers [Cheapest] [Server 2]","TikTok Monetize Views","TikTok Monetization PKG (Views Only)","TikTok Likes Cheap [Fast]","TikTok Followers [Max 2K – No Drop] [Provider] NEW","TikTok Likes | Fast","TikTok Followers | Very Low Drop","TikTok Like Stable Cheap over 150 countries audience 10/23/2026","TikTok Followers Real Account [Fast Server] 10/10/2026","TikTok Pakistani Likes","TikTok Recommended Services ⭐","TikTok Comments","TikTok Followers [Cheap] [Non Drop]","TikTok Followers [Slow-speed currently] Provider 🥇","TikTok Followers [Working in Update]","TikTok Followers [Recommended – Non Drop]","TikTok Views [Cheapest] 💫","TikTok Video Views [UPDATE] NEW","TikTok Views [Lifetime Refill]","TikTok Views Services [UPDATE WORKING] NEW","TikTok Split Views","TikTok Comment Services [Premium Server]","TikTok Services [Saves, Shares, Comments, Likes, PK Points]","TikTok Combo Services","TikTok Comments – High Quality Profile"],"YouTube":["YouTube Views [Cheapest Lifetime Refill]","YouTube Shorts Views [Through Skippable Ads]","YouTube Subscribers [Updated]","YouTube Views Provider [Latest Non Drop]","YouTube Ranking Views [For Big Orders]","YouTube HR | SEO Views","YouTube Views [For Big Orders] [100% Drop]","YouTube AdWords Views","YouTube Likes & Comments [Provider] NEW","YouTube Subscribers & Likes [No Drop – Fast Speed]","YouTube Likes [Super Cheap] NEW","YouTube Like Guaranteed","YouTube Custom Comments [Best in The Market] NEW","YouTube Services | World Cheap"],"Instagram":["NEW IG HQ Followers — Real Quality | Different Services Middle Drop | Refill Button Working","Instagram Video Views","Instagram Likes [Non Drop After Update]","Instagram Followers [Low Drop Fast] ♻️","Instagram Instant Likes [365 Days Refill]","Instagram Followers | High Drops | Server 3 🚀","Instagram Followers [Active Services]","Instagram Likes Premium Real Accounts [Drop 0%] NEW","Instagram Likes [100% Old Accounts] [Best Working] 🥇","Instagram Likes [Emergency] 🚨 NEW","Instagram Likes [Pakistan Targeted]","Instagram Ranking Likes","Instagram Power + Ranking Likes NEW","Instagram Views [Works on Every Update]","Instagram Views Latest","Instagram Views NEW","NEW Instagram Views – UPDATE","Instagram Video Views World Cheap","Instagram Story Views","Instagram Comments [Custom]","Instagram Save","Instagram Shares"],"Facebook":["Facebook Followers [Non Drop] Confirmed","Facebook Followers Cheapest","Facebook Followers Provider [Top Sellings]","Facebook Followers [Very Low Drop]","Facebook Followers [Working in Current Update]","Facebook Page/Profile Followers [Server 2]","Facebook Followers HQ Real Accounts [Up to Lifetime Refill]","Facebook Page Likes + Followers [High Speed – Never Stuck] NEW","Facebook Page Likes + Followers [Best Prices] 💫 NEW","Facebook Page Followers ULTRA FAST","Facebook Page & Profile Followers [Non Drop] [Best Prices] 💫 NEW","Facebook Followers [All Types Page/Profile] 🚀","Facebook Video View Plays – Provider","Facebook Post Likes – Provider 🥇","Facebook Post Real Likes NEW","Facebook Post Reaction [Recommended] 🚀","Facebook Post Reactions [Best Services]","Facebook Services [Cheapest] 💫","NEW Facebook Services [UltraFast] ⚡","Facebook Services [Restored Speed] ⚡","Facebook Views Engagements [High Quality Real] [Monetizable] [Provider]","Facebook Reels Service","Facebook Comments [Pakistani] ⭐","Facebook Followers [Fastest Working] NEW"],"Telegram":["Telegram Premium Followers (Provider)","[Provider] Telegram Post View","Telegram Members [Smooth Working After Update]","Telegram Post Views Cheapest","Telegram Reactions"],"Twitter / X":["Twitter Followers [Best Working] 🥇 NEW","Twitter [Likes, Retweets]","NEW Twitter Impressions","Twitter Retweet [Best Working] 🥇 NEW","Twitter Tweet – Video Views [Best Working] 🥇 NEW","Twitter Views [Recommended] 💫 NEW"],"Website":["Website Traffic Services"]};
+const platformInfo={"TikTok":{"slug":"tiktok","label":"TikTok","color":"000000","klass":"tiktok","desc":"Followers, likes, comments, views and combo services."},"YouTube":{"slug":"youtube","label":"YouTube","color":"FF0033","klass":"youtube","desc":"Views, Shorts, subscribers, ranking and watch-growth services."},"Instagram":{"slug":"instagram","label":"Instagram","color":"E4405F","klass":"instagram","desc":"Followers, likes, video views, story views and engagement."},"Facebook":{"slug":"facebook","label":"Facebook","color":"0866FF","klass":"facebook","desc":"Profile and page followers, likes, reactions, reels and views."},"Telegram":{"slug":"telegram","label":"Telegram","color":"26A5E4","klass":"telegram","desc":"Premium followers, members, post views and reactions."},"Twitter / X":{"slug":"x","label":"X / Twitter","color":"FFFFFF","klass":"twitter","desc":"Followers, impressions, likes, retweets and video views."},"Website":{"slug":"google","label":"Website","color":"8B5CF6","klass":"website","desc":"Website traffic services."}};
+const services=Object.entries(categories).flatMap(([category,names])=>names.map((name,i)=>({category,name,tag:i===0?"POPULAR":""})));
+const waBase="https://wa.me/923000851638?text=";
+const icon=(category)=>{const p=platformInfo[category];return '<span class="platform-icon '+p.klass+'"><img src="https://cdn.simpleicons.org/'+p.slug+'/'+p.color+'" alt="'+p.label+' logo" loading="lazy"></span>';};
 const grid=document.getElementById("servicesGrid"),search=document.getElementById("serviceSearch"),tabs=document.getElementById("filterTabs"),empty=document.getElementById("emptyState"),count=document.getElementById("resultCount"),summary=document.getElementById("platformSummary");
 let activeFilter="All";
-const waBase="https://wa.me/923000851638?text=";
-function orderMessage(name){
-  const msg = name==="TikTok Follows" ? "Assalam o Alaikum Saad Bhai, Mujhe TikTok Followers Order Karne Hain." :
-    name==="TikTok Followers — No Drop" ? "Assalam o Alaikum Saad Bhai, Mujhe TikTok Followers Order Karne Hain." :
-    name==="TikTok Followers — Server 2" ? "Assalam o Alaikum Saad Bhai, Mujhe TikTok Followers Order Karne Hain." :
-    name==="TikTok Monetizable Followers" ? "Assalam o Alaikum Saad Bhai, Mujhe TikTok Monetizable Followers Order Karne Hain." :
-    "Assalam o Alaikum Saad Bhai, Mujhe "+name+" Order Karne Hain.";
-  return waBase+encodeURIComponent(msg);
-}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function orderLink(name){const message="Assalam o Alaikum Saad Bhai, Mujhe "+name+" Order Karne Hain.";return waBase+encodeURIComponent(message);}
 function render(){
-  const term=search.value.trim().toLowerCase();
-  const filtered=services.filter(s=>(activeFilter==="All"||s.category===activeFilter)&&[s.name,s.category,s.detail,s.tag].join(" ").toLowerCase().includes(term));
-  grid.innerHTML=filtered.map(s=>{
-    const p=platformInfo[s.category];
-    return '<article class="service-card" style="--glow:'+p.glow+'"><div class="service-top"><span class="platform-icon '+p.className+'">'+p.icon+'</span><span class="service-label">'+s.category+' · '+s.tag+'</span></div><h3>'+s.name+'</h3><p>'+s.detail+'</p><div class="service-meta"><span>Price</span><strong>Price on WhatsApp</strong></div><a class="order-btn" href="'+orderMessage(s.name)+'" target="_blank" rel="noopener" aria-label="Order '+s.name+' on WhatsApp">Order Now <span>↗</span></a></article>';
-  }).join("");
-  empty.hidden=filtered.length!==0;
-  count.textContent=filtered.length+" service"+(filtered.length===1?"":"s");
-  const info=activeFilter==="All"?null:platformInfo[activeFilter];
-  summary.querySelector(".platform-icon").className="platform-icon "+(info?info.className:"tiktok");
-  summary.querySelector(".platform-icon").textContent=info?info.icon:"✦";
-  summary.querySelector("strong").textContent=activeFilter==="All"?"All platforms":activeFilter;
-  summary.querySelector("small").textContent=info?info.desc:"Explore every available service";
+ const term=search.value.trim().toLowerCase();
+ const filtered=services.filter(s=>(activeFilter==="All"||s.category===activeFilter)&&[s.name,s.category].join(" ").toLowerCase().includes(term));
+ grid.innerHTML=filtered.map(s=>{const p=platformInfo[s.category];const n=escapeHTML(s.name);return '<article class="service-card" style="--glow:#'+p.color+'"><div class="service-top">'+icon(s.category)+'<span class="service-label">'+escapeHTML(s.category)+'</span></div><h3>'+n+'</h3><p>'+escapeHTML(p.desc)+'</p><div class="service-meta"><span>Price</span><strong>Price on WhatsApp</strong></div><a class="order-btn" href="'+orderLink(s.name)+'" target="_blank" rel="noopener" aria-label="Order '+n+' on WhatsApp">Order Now <span>↗</span></a></article>';}).join("");
+ empty.hidden=filtered.length!==0;count.textContent=filtered.length+" services";
+ const info=platformInfo[activeFilter];summary.querySelector(".platform-icon").outerHTML=activeFilter==="All"?'<span class="platform-icon all-platform">✦</span>':icon(activeFilter);
+ summary.querySelector("strong").textContent=activeFilter==="All"?"All platforms":activeFilter;
+ summary.querySelector("small").textContent=info?info.desc:"Explore all "+services.length+" listed services";
 }
-tabs.addEventListener("click",e=>{
-  const btn=e.target.closest("[data-filter]");if(!btn)return;
-  activeFilter=btn.dataset.filter;
-  tabs.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b===btn));
-  render();
-});
+tabs.addEventListener("click",e=>{const btn=e.target.closest("[data-filter]");if(!btn)return;activeFilter=btn.dataset.filter;tabs.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b===btn));render();});
 search.addEventListener("input",render);
-document.addEventListener("keydown",e=>{
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();search.focus();document.getElementById("services").scrollIntoView({behavior:"smooth"});}
-  if(e.key==="Escape"&&document.activeElement===search){search.value="";render();search.blur();}
-});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();search.focus();document.getElementById("services").scrollIntoView({behavior:"smooth"});}if(e.key==="Escape"&&document.activeElement===search){search.value="";render();search.blur();}});
 const menuToggle=document.getElementById("menuToggle"),navLinks=document.getElementById("navLinks");
-menuToggle.addEventListener("click",()=>{
-  const open=navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded",String(open));
-  menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");
-});
+menuToggle.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
 navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
 document.getElementById("year").textContent=new Date().getFullYear();
+document.querySelectorAll("[data-filter-count]").forEach(el=>{const cat=el.dataset.filterCount;el.textContent=cat==="All"?services.length:categories[cat].length;});
 render();

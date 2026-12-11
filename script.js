@@ -2,7 +2,13 @@ const categories={"TikTok":["TikTok Follows [Cheapest]","TikTok Followers [No Dr
 const platformInfo={"TikTok":{"slug":"tiktok","label":"TikTok","color":"000000","klass":"tiktok","desc":"Followers, likes, comments, views and combo services."},"YouTube":{"slug":"youtube","label":"YouTube","color":"FF0033","klass":"youtube","desc":"Views, Shorts, subscribers, ranking and watch-growth services."},"Instagram":{"slug":"instagram","label":"Instagram","color":"E4405F","klass":"instagram","desc":"Followers, likes, video views, story views and engagement."},"Facebook":{"slug":"facebook","label":"Facebook","color":"0866FF","klass":"facebook","desc":"Profile and page followers, likes, reactions, reels and views."},"Telegram":{"slug":"telegram","label":"Telegram","color":"26A5E4","klass":"telegram","desc":"Premium followers, members, post views and reactions."},"Twitter / X":{"slug":"x","label":"X / Twitter","color":"FFFFFF","klass":"twitter","desc":"Followers, impressions, likes, retweets and video views."},"Website":{"slug":"google","label":"Website","color":"8B5CF6","klass":"website","desc":"Website traffic services."}};
 const services=Object.entries(categories).flatMap(([category,names])=>names.map((name,i)=>({category,name,tag:i===0?"POPULAR":""})));
 const waBase="https://wa.me/923000851638?text=";
-const icon=(category)=>{const p=platformInfo[category];return '<span class="platform-icon '+p.klass+'"><img src="https://cdn.simpleicons.org/'+p.slug+'/'+p.color+'" alt="'+p.label+' logo" loading="lazy"></span>';};
+const icon=(category)=>{
+ const p=platformInfo[category];
+ const marks={"TikTok":"♪","YouTube":"▶","Instagram":"◎","Facebook":"f","Telegram":"➤","Twitter / X":"𝕏","Website":"↗"};
+ const fallback='<span class="icon-fallback" aria-hidden="true">'+marks[category]+'</span>';
+ if(category==="Website")return '<span class="platform-icon website">'+fallback+'</span>';
+ return '<span class="platform-icon '+p.klass+'">'+fallback+'<img src="https://cdn.simpleicons.org/'+p.slug+'/FFFFFF" alt="'+p.label+' logo" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></span>';
+};
 const grid=document.getElementById("servicesGrid"),search=document.getElementById("serviceSearch"),tabs=document.getElementById("filterTabs"),empty=document.getElementById("emptyState"),count=document.getElementById("resultCount"),summary=document.getElementById("platformSummary");
 let activeFilter="All";
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}

@@ -32,7 +32,7 @@ menuToggle.addEventListener("click",()=>navLinks.classList.contains("open")?clos
 navOverlay.addEventListener("click",closeMenu);
 navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
-window.addEventListener("resize",()=>{if(window.innerWidth>760)closeMenu();});
+window.addEventListener("resize",()=>{if(window.innerWidth>900)closeMenu();});
 document.getElementById("year").textContent=new Date().getFullYear();
 document.querySelectorAll("[data-filter-count]").forEach(el=>{const cat=el.dataset.filterCount;el.textContent=cat==="All"?services.length:categories[cat].length;});
 render();

@@ -25,9 +25,14 @@ function render(){
 tabs.addEventListener("click",e=>{const btn=e.target.closest("[data-filter]");if(!btn)return;activeFilter=btn.dataset.filter;tabs.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b===btn));render();});
 search.addEventListener("input",render);
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();search.focus();document.getElementById("services").scrollIntoView({behavior:"smooth"});}if(e.key==="Escape"&&document.activeElement===search){search.value="";render();search.blur();}});
-const menuToggle=document.getElementById("menuToggle"),navLinks=document.getElementById("navLinks");
-menuToggle.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
-navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
+const menuToggle=document.getElementById("menuToggle"),navLinks=document.getElementById("navLinks"),navOverlay=document.getElementById("navOverlay");
+function closeMenu(){navLinks.classList.remove("open");document.body.classList.remove("nav-open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Open navigation");navOverlay.setAttribute("aria-hidden","true");}
+function openMenu(){navLinks.classList.add("open");document.body.classList.add("nav-open");menuToggle.setAttribute("aria-expanded","true");menuToggle.setAttribute("aria-label","Close navigation");navOverlay.setAttribute("aria-hidden","false");}
+menuToggle.addEventListener("click",()=>navLinks.classList.contains("open")?closeMenu():openMenu());
+navOverlay.addEventListener("click",closeMenu);
+navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
+window.addEventListener("resize",()=>{if(window.innerWidth>760)closeMenu();});
 document.getElementById("year").textContent=new Date().getFullYear();
 document.querySelectorAll("[data-filter-count]").forEach(el=>{const cat=el.dataset.filterCount;el.textContent=cat==="All"?services.length:categories[cat].length;});
 render();

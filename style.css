@@ -10,7 +10,7 @@
 }
 html{overflow-x:hidden;scroll-padding-top:calc(var(--header-h) + 18px)}
 html,body{width:auto;min-width:0;max-width:100%}
-body{overflow-x:hidden;color-scheme:dark}
+body{overflow-x:clip;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 img,svg,video{max-width:100%}
 .container{

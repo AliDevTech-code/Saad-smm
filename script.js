@@ -2,7 +2,7 @@ const services = [
   {category:"TikTok",name:"TikTok Follows",detail:"Budget-friendly TikTok follows",tag:"CHEAPEST"},
   {category:"TikTok",name:"TikTok Followers — No Drop",detail:"No-drop followers with refill option",tag:"NO DROP"},
   {category:"TikTok",name:"TikTok Monetizable Followers",detail:"Monetizable follower option after update",tag:"MONETIZE"},
-  {category:"TikTok",name:"TikTok Views — 100% Non Drop",detail:"Non-drop views service",tag:"NON DROP"},
+  {category:"TikTok",name:"TikTok Views — 100% Non Drop",detail:"100% non-drop views · Last 3 years zero issue",tag:"NON DROP"},
   {category:"TikTok",name:"TikTok Followers — Server 2",detail:"Alternative low-cost follower server",tag:"CHEAP"},
   {category:"TikTok",name:"TikTok Monetize Views",detail:"Views service for monetization goals",tag:"VIEWS"},
   {category:"TikTok",name:"TikTok Monetization Package",detail:"Views-only monetization package",tag:"VIEWS ONLY"},
@@ -50,7 +50,7 @@ function render(){
   const filtered=services.filter(s=>(activeFilter==="All"||s.category===activeFilter)&&[s.name,s.category,s.detail,s.tag].join(" ").toLowerCase().includes(term));
   grid.innerHTML=filtered.map(s=>{
     const p=platformInfo[s.category];
-    return '<article class="service-card" style="--glow:'+p.glow+'"><div class="service-top"><span class="platform-icon '+p.className+'">'+p.icon+'</span><span class="service-label">'+s.category+'</span></div><h3>'+s.name+'</h3><p>'+s.detail+'</p><div class="service-meta"><span>Price</span><strong>Price on WhatsApp</strong></div><a class="order-btn" href="'+orderMessage(s.name)+'" target="_blank" rel="noopener" aria-label="Order '+s.name+' on WhatsApp">Order Now <span>↗</span></a></article>';
+    return '<article class="service-card" style="--glow:'+p.glow+'"><div class="service-top"><span class="platform-icon '+p.className+'">'+p.icon+'</span><span class="service-label">'+s.category+' · '+s.tag+'</span></div><h3>'+s.name+'</h3><p>'+s.detail+'</p><div class="service-meta"><span>Price</span><strong>Price on WhatsApp</strong></div><a class="order-btn" href="'+orderMessage(s.name)+'" target="_blank" rel="noopener" aria-label="Order '+s.name+' on WhatsApp">Order Now <span>↗</span></a></article>';
   }).join("");
   empty.hidden=filtered.length!==0;
   count.textContent=filtered.length+" service"+(filtered.length===1?"":"s");
